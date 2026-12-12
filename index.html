@@ -1,296 +1,462 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Javeria Javaid — Computer Scientist</title>
+<title>Javeria Javed — Computer Science Student</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  :root {
-    --bg: #0F0F13;
-    --bg2: #1A1A22;
-    --bg3: #22222E;
-    --border: rgba(255,255,255,0.10);
-    --border2: rgba(255,255,255,0.20);
-    --text: #F0F0FA;
-    --text2: #FFFFFF;
-    --muted: #FFFFFF;
-    --accent: #9D8FF5;
-    --accent2: #C4B8FF;
-    --accent-bg: rgba(157,143,245,0.15);
-    --green: #5EEBA0;
-    --green-bg: rgba(94,235,160,0.12);
-    --amber: #FFC04A;
-    --amber-bg: rgba(255,192,74,0.12);
-    --blue: #72BCFF;
-    --blue-bg: rgba(114,188,255,0.12);
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Inter', sans-serif;
+:root {
+  --bg: #0F0F13;
+  --bg2: #1A1A22;
+  --bg3: #22222E;
+  --border: rgba(255,255,255,0.10);
+  --border2: rgba(255,255,255,0.20);
+  --text: #F0F0FA;
+  --accent: #9D8FF5;
+  --accent2: #C4B8FF;
+  --accent-bg: rgba(157,143,245,0.15);
+  --green: #5EEBA0;
+  --green-bg: rgba(94,235,160,0.12);
+  --amber: #FFC04A;
+  --amber-bg: rgba(255,192,74,0.12);
+  --blue: #72BCFF;
+  --blue-bg: rgba(114,188,255,0.12);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(15,15,19,0.90);
+  backdrop-filter: blur(14px);
+  border-bottom: 0.5px solid var(--border2);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent2);
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent2);
+}
+
+/* LAYOUT */
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 120px 2rem 80px;
+}
+
+section {
+  margin-bottom: 72px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* HERO */
+
+.hero {
+  padding-top: 16px;
+}
+
+.hero-name {
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.hero-name span {
+  color: var(--accent2);
+}
+
+.hero-role {
+  font-size: 17px;
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.hero-bio {
+  font-size: 15px;
+  color: #FFFFFF;
+  line-height: 1.8;
+  max-width: 580px;
+  margin-bottom: 28px;
+}
+
+.hero-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-size: 13px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-chip:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+
+.contact-chip svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* SECTION TITLES */
+
+.sec-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent2);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--border2);
+  font-family: var(--mono);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.skill-block {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  transition: border-color 0.2s;
+}
+
+.skill-block:hover {
+  border-color: var(--accent);
+}
+
+.skill-cat {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent2);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stag {
+  font-size: 12px;
+  background: var(--bg3);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 3px 9px;
+  border: 0.5px solid var(--border2);
+}
+
+/* PROJECTS */
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proj {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.proj:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.proj-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.proj-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.proj-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.badge-fs {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border: 0.5px solid rgba(114,188,255,0.25);
+}
+
+.badge-db {
+  background: var(--green-bg);
+  color: var(--green);
+  border: 0.5px solid rgba(94,235,160,0.25);
+}
+
+.badge-oop {
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 0.5px solid rgba(255,192,74,0.25);
+}
+
+.proj-desc {
+  font-size: 14px;
+  color: #FFFFFF;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.proj-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ptag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent2);
+  background: var(--accent-bg);
+  border-radius: 4px;
+  padding: 3px 9px;
+  border: 0.5px solid rgba(157,143,245,0.25);
+}
+
+/* EDUCATION */
+
+.edu-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.edu-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent2);
+}
+
+.edu-deg {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.edu-inst {
+  font-size: 14px;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.edu-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.epill {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #FFFFFF;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+/* COMPETENCIES */
+
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.comp {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: color 0.2s, border-color 0.2s;
+  font-weight: 500;
+}
+
+.comp:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.comp-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent2);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 12px;
+  color: #FFFFFF;
+  border-top: 0.5px solid var(--border2);
+  font-family: var(--mono);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 520px) {
+  main {
+    padding: 96px 1.25rem 60px;
   }
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 15px;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-
-  /* NAV */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(15,15,19,0.90);
-    backdrop-filter: blur(14px);
-    border-bottom: 0.5px solid var(--border2);
-    padding: 0 2rem;
-    height: 56px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--accent2);
-    letter-spacing: 0.02em;
-  }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a {
-    font-size: 13px; color: #FFFFFF; text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent2); }
-
-  /* LAYOUT */
-  main { max-width: 780px; margin: 0 auto; padding: 120px 2rem 80px; }
-  section { margin-bottom: 72px; }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent2);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    padding: 0 1.25rem;
   }
 
-  /* HERO */
-  .hero { padding-top: 16px; }
-  .hero-name {
-    font-size: clamp(38px, 6vw, 54px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 6px;
+  .nav-links {
+    gap: 16px;
   }
-  .hero-name span { color: var(--accent2); }
-  .hero-role {
-    font-size: 17px;
-    color: #FFFFFF;
-    margin-bottom: 20px;
-    font-weight: 500;
-  }
-  .hero-bio {
-    font-size: 15px;
-    color: #FFFFFF;
-    line-height: 1.8;
-    max-width: 580px;
-    margin-bottom: 28px;
-  }
-  .hero-contacts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .contact-chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: var(--bg3);
-    border: 0.5px solid var(--border2);
-    border-radius: 6px;
-    padding: 7px 13px;
-    font-size: 13px;
-    color: #FFFFFF;
-    text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .contact-chip:hover { border-color: var(--accent2); color: var(--accent2); }
-  .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+}
 
-  /* SECTION TITLE */
-  .sec-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent2);
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    padding-bottom: 10px;
-    border-bottom: 0.5px solid var(--border2);
-    font-family: var(--mono);
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
   }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
-  }
-  .skill-block {
-    background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: 10px;
-    padding: 14px 16px;
-    transition: border-color 0.2s;
-  }
-  .skill-block:hover { border-color: var(--accent); }
-  .skill-cat {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--accent2);
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    font-weight: 500;
-  }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-  .stag {
-    font-size: 12px;
-    background: var(--bg3);
-    color: var(--text);
-    border-radius: 4px;
-    padding: 3px 9px;
-    border: 0.5px solid var(--border2);
-  }
-
-  /* PROJECTS */
-  .projects-list { display: flex; flex-direction: column; gap: 14px; }
-  .proj {
-    background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: 12px;
-    padding: 20px 22px;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .proj:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .proj-top {
-    display: flex; align-items: flex-start;
-    justify-content: space-between; gap: 12px;
-    margin-bottom: 10px;
-  }
-  .proj-name {
-    font-size: 16px; font-weight: 600;
-    color: var(--text);
-    line-height: 1.3;
-  }
-  .proj-badge {
-    font-size: 10px; font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-family: var(--mono);
-    letter-spacing: 0.04em;
-  }
-  .badge-fs { background: var(--blue-bg); color: var(--blue); border: 0.5px solid rgba(114,188,255,0.25); }
-  .badge-db { background: var(--green-bg); color: var(--green); border: 0.5px solid rgba(94,235,160,0.25); }
-  .badge-oop { background: var(--amber-bg); color: var(--amber); border: 0.5px solid rgba(255,192,74,0.25); }
-  .proj-desc {
-    font-size: 14px; color: #FFFFFF;
-    line-height: 1.7; margin-bottom: 14px;
-  }
-  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .ptag {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--accent2);
-    background: var(--accent-bg);
-    border-radius: 4px;
-    padding: 3px 9px;
-    border: 0.5px solid rgba(157,143,245,0.25);
-  }
-
-  /* EDUCATION */
-  .edu-card {
-    background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: 12px;
-    padding: 20px 22px;
-    display: flex; gap: 16px; align-items: flex-start;
-  }
-  .edu-badge {
-    width: 46px; height: 46px;
-    border-radius: 10px;
-    background: var(--accent-bg);
-    border: 1px solid var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent2);
-  }
-  .edu-deg { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-  .edu-inst { font-size: 14px; color: #FFFFFF; margin-bottom: 12px; font-weight: 500; }
-  .edu-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .epill {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: #FFFFFF;
-    background: var(--bg3);
-    border: 0.5px solid var(--border2);
-    border-radius: 4px;
-    padding: 3px 10px;
-  }
-
-  /* COMPETENCIES */
-  .comp-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 8px;
-  }
-  .comp {
-    background: var(--bg2);
-    border: 0.5px solid var(--border2);
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 13px;
-    color: #FFFFFF;
-    display: flex; align-items: center; gap: 9px;
-    transition: color 0.2s, border-color 0.2s;
-    font-weight: 500;
-  }
-  .comp:hover { color: var(--text); border-color: var(--accent); }
-  .comp-dot {
-    width: 6px; height: 6px;
-    background: var(--accent2);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* FOOTER */
-  footer {
-    text-align: center;
-    padding: 2rem;
-    font-size: 12px;
-    color: #FFFFFF;
-    border-top: 0.5px solid var(--border2);
-    font-family: var(--mono);
-  }
-
-  @media (max-width: 520px) {
-    main { padding: 96px 1.25rem 60px; }
-    nav { padding: 0 1.25rem; }
-    .nav-links { gap: 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; transform: none !important; }
-  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
 
 <nav>
   <div class="nav-logo">javeria.dev</div>
+
   <div class="nav-links">
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
@@ -301,153 +467,418 @@
 
 <main>
 
+  <!-- INTRODUCTION -->
+
   <section class="hero" id="home">
-    <div class="eyebrow">Available for internships & opportunities</div>
-    <h1 class="hero-name">Javeria <span>Javaid</span></h1>
-    <p class="hero-role">Computer Scientist · PUCIT, Lahore</p>
-    <p class="hero-bio">CS student specialising in software development with hands-on experience building full-stack applications, network tools, and database-driven systems. Proficient in C/C++, Python, and SQL. Passionate about writing clean, efficient code.</p>
+
+    <div class="eyebrow">
+      Available for internships & opportunities
+    </div>
+
+    <h1 class="hero-name">
+      Javeria <span>Javed</span>
+    </h1>
+
+    <p class="hero-role">
+      Computer Science Student · PUCIT, Lahore
+    </p>
+
+    <p class="hero-bio">
+      Motivated Computer Science student at the University of the Punjab
+      (PUCIT), currently pursuing the 5th semester of a BSCS degree,
+      with a strong foundation in C/C++, Python, OOP, data structures,
+      SQL, and database management. Knowledgeable in networking,
+      cybersecurity, and software development principles. Familiar with
+      web development using HTML, CSS, JavaScript, PHP, and Django,
+      as well as algorithms, AI search techniques, formal languages,
+      computer architecture, and user-centered design. Passionate about
+      building efficient applications and practical software solutions.
+    </p>
+
     <div class="hero-contacts" id="contact">
-      <a class="contact-chip" href="tel:03184057200">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.07 2.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-        0318 4057200
+
+      <a class="contact-chip" href="tel:+923184057200">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2
+          19.79 19.79 0 01-8.63-3.07
+          A19.5 19.5 0 013.07 10.8
+          19.79 19.79 0 01.07 2.18
+          2 2 0 012-2.18h3a2 2 0 012 1.72
+          c.127.96.361 1.903.7 2.81
+          a2 2 0 01-.45 2.11L6.09 7.91
+          a16 16 0 006 6l1.27-1.27
+          a2 2 0 012.11-.45
+          c.907.339 1.85.573 2.81.7
+          A2 2 0 0122 14.92v2z"/>
+        </svg>
+        +923184057200
       </a>
-      <a class="contact-chip" href="mailto:javeriajav01@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+
+      <a class="contact-chip"
+        href="mailto:javeriajav01@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12
+          c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6
+          c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
         javeriajav01@gmail.com
       </a>
+
       <span class="contact-chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13
+          a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
         Lahore, Pakistan
       </span>
+
+      <a class="contact-chip"
+        href="https://github.com/javeria163/SmartProcure-Lite"
+        target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+
     </div>
   </section>
 
+  <!-- SKILLS -->
+
   <section id="skills">
+
     <div class="sec-title">Skills</div>
+
     <div class="skills-grid">
+
       <div class="skill-block">
-        <div class="skill-cat">Languages</div>
+        <div class="skill-cat">Programming Languages</div>
         <div class="skill-tags">
-          <span class="stag">C</span><span class="stag">C++</span><span class="stag">Python</span><span class="stag">SQL</span>
+          <span class="stag">C</span>
+          <span class="stag">C++</span>
+          <span class="stag">Python</span>
+          <span class="stag">PHP</span>
+          <span class="stag">SQL</span>
         </div>
       </div>
+
       <div class="skill-block">
-        <div class="skill-cat">Web</div>
+        <div class="skill-cat">Web Technologies</div>
         <div class="skill-tags">
-          <span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">JavaScript</span><span class="stag">Flask</span>
+          <span class="stag">HTML5</span>
+          <span class="stag">CSS3</span>
+          <span class="stag">JavaScript</span>
+          <span class="stag">Django</span>
+          <span class="stag">Flask</span>
+          <span class="stag">REST APIs</span>
         </div>
       </div>
+
       <div class="skill-block">
         <div class="skill-cat">Databases</div>
         <div class="skill-tags">
-          <span class="stag">Oracle SQL</span><span class="stag">MongoDB</span>
+          <span class="stag">MySQL</span>
+          <span class="stag">Oracle DB</span>
+          <span class="stag">MongoDB</span>
         </div>
       </div>
+
       <div class="skill-block">
         <div class="skill-cat">Libraries</div>
         <div class="skill-tags">
-          <span class="stag">Scapy</span><span class="stag">Pandas</span>
+          <span class="stag">Scapy</span>
+          <span class="stag">Pandas</span>
+          <span class="stag">Chart.js</span>
         </div>
       </div>
+
       <div class="skill-block">
-        <div class="skill-cat">Tools</div>
+        <div class="skill-cat">Developer Tools</div>
         <div class="skill-tags">
-          <span class="stag">Git</span><span class="stag">VS Code</span><span class="stag">MongoDB Compass</span>
+          <span class="stag">Git</span>
+          <span class="stag">GitHub</span>
+          <span class="stag">VS Code</span>
+          <span class="stag">MongoDB Compass</span>
+          <span class="stag">Oracle SQL Developer</span>
+          <span class="stag">Linux</span>
         </div>
       </div>
+
       <div class="skill-block">
-        <div class="skill-cat">Concepts</div>
+        <div class="skill-cat">Technical Concepts</div>
         <div class="skill-tags">
-          <span class="stag">OOP</span><span class="stag">REST APIs</span><span class="stag">Concurrency</span><span class="stag">Networking</span>
+          <span class="stag">OOP</span>
+          <span class="stag">Data Structures & Algorithms</span>
+          <span class="stag">Database Design</span>
+          <span class="stag">CRUD</span>
+          <span class="stag">Role-Based Access Control</span>
+          <span class="stag">Authentication</span>
+          <span class="stag">Concurrency</span>
+          <span class="stag">Networking</span>
+          <span class="stag">Packet Analysis</span>
+          <span class="stag">Cybersecurity</span>
         </div>
       </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-tags">
+          <span class="stag">English</span>
+          <span class="stag">Urdu</span>
+        </div>
+      </div>
+
     </div>
   </section>
 
+  <!-- PROJECTS -->
+
   <section id="projects">
+
     <div class="sec-title">Projects</div>
+
     <div class="projects-list">
 
-      <div class="proj">
-        <div class="proj-top">
-          <div class="proj-name">Network Monitoring & Analysis Platform</div>
-          <span class="proj-badge badge-fs">Full-stack</span>
-        </div>
-        <p class="proj-desc">Mini Wireshark-style tool with real-time packet capture, analysis, and an interactive web dashboard. Non-blocking capture via Python threading; packet logs persisted to CSV for cross-session analysis.</p>
-        <div class="proj-stack">
-          <span class="ptag">Python</span><span class="ptag">Scapy</span><span class="ptag">Flask</span><span class="ptag">Pandas</span><span class="ptag">REST API</span><span class="ptag">HTML/CSS/JS</span>
-        </div>
-      </div>
+      <!-- NETWORK MONITORING -->
 
       <div class="proj">
+
+        <div class="proj-top">
+          <div class="proj-name">
+            Network Monitoring & Analysis Platform
+          </div>
+          <span class="proj-badge badge-fs">Full-stack</span>
+        </div>
+
+        <p class="proj-desc">
+          Mini Wireshark-style tool with real-time packet capture,
+          analysis, and an interactive web dashboard. Non-blocking
+          capture via Python threading; packet logs persisted to CSV
+          for cross-session analysis.
+        </p>
+
+        <div class="proj-stack">
+          <span class="ptag">Python</span>
+          <span class="ptag">Scapy</span>
+          <span class="ptag">Flask</span>
+          <span class="ptag">Pandas</span>
+          <span class="ptag">REST API</span>
+          <span class="ptag">HTML/CSS/JS</span>
+        </div>
+
+      </div>
+
+      <!-- HOTEL RESERVATION -->
+
+      <div class="proj">
+
         <div class="proj-top">
           <div class="proj-name">Hotel Reservation System</div>
           <span class="proj-badge badge-db">Database</span>
         </div>
-        <p class="proj-desc">Relational database-backed reservation system with normalised schemas managing rooms, guests, bookings, and billing. Automated workflows via stored procedures and triggers in Oracle DB.</p>
+
+        <p class="proj-desc">
+          Relational database-backed reservation system with normalised
+          schemas managing rooms, guests, bookings, and billing.
+          Automated workflows via stored procedures and triggers in
+          Oracle DB.
+        </p>
+
         <div class="proj-stack">
-          <span class="ptag">Oracle DB</span><span class="ptag">SQL</span><span class="ptag">Stored Procedures</span><span class="ptag">Triggers</span><span class="ptag">Views</span>
+          <span class="ptag">Oracle DB</span>
+          <span class="ptag">SQL</span>
+          <span class="ptag">Stored Procedures</span>
+          <span class="ptag">Triggers</span>
+          <span class="ptag">Views</span>
         </div>
+
       </div>
 
+      <!-- EMPLOYEE PAYROLL -->
+
       <div class="proj">
+
         <div class="proj-top">
           <div class="proj-name">Employee Payroll System</div>
           <span class="proj-badge badge-db">Database</span>
         </div>
-        <p class="proj-desc">NoSQL payroll management system handling employee records, salaries, bonuses, deductions, and payroll cycles. Flexible document schemas accommodate varying compensation structures.</p>
+
+        <p class="proj-desc">
+          NoSQL payroll management system handling employee records,
+          salaries, bonuses, deductions, and payroll cycles. Flexible
+          document schemas accommodate varying compensation structures.
+        </p>
+
         <div class="proj-stack">
-          <span class="ptag">MongoDB</span><span class="ptag">CRUD</span><span class="ptag">Aggregation Pipelines</span><span class="ptag">Indexing</span>
+          <span class="ptag">MongoDB</span>
+          <span class="ptag">CRUD</span>
+          <span class="ptag">Aggregation Pipelines</span>
+          <span class="ptag">Indexing</span>
         </div>
+
       </div>
 
+      <!-- SMARTPROCURE LITE -->
+
       <div class="proj">
+
         <div class="proj-top">
-          <div class="proj-name">Airport Ground Crew Scheduling Simulator</div>
+          <div class="proj-name">
+            SmartProcure Lite – Procurement Management System
+          </div>
+          <span class="proj-badge badge-fs">Full-stack</span>
+        </div>
+
+        <p class="proj-desc">
+          Full-stack procurement management platform for managing
+          purchase requests, approvals, vendor quotations, purchasing,
+          budgets, and deliveries. Includes role-based access control,
+          sealed RFQs, automated vendor scoring, interactive dashboards,
+          notifications, and audit logging.
+        </p>
+
+        <div class="proj-stack">
+          <span class="ptag">PHP 8</span>
+          <span class="ptag">MySQL</span>
+          <span class="ptag">PDO</span>
+          <span class="ptag">HTML5</span>
+          <span class="ptag">CSS3</span>
+          <span class="ptag">JavaScript</span>
+          <span class="ptag">Chart.js</span>
+          <span class="ptag">Authentication</span>
+          <span class="ptag">Role-Based Access Control</span>
+        </div>
+
+        <p class="proj-desc"
+          style="margin-top:12px;margin-bottom:0">
+          <a href="https://github.com/javeria163/SmartProcure-Lite"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="color:var(--accent2);text-decoration:none">
+            View GitHub Repository ↗
+          </a>
+        </p>
+
+      </div>
+
+      <!-- AIRPORT GROUND CREW -->
+
+      <div class="proj">
+
+        <div class="proj-top">
+          <div class="proj-name">
+            Airport Ground Crew Scheduling Simulator
+          </div>
           <span class="proj-badge badge-oop">OOP / C++</span>
         </div>
-        <p class="proj-desc">Simulation system for scheduling airport ground crew shifts using inheritance, polymorphism, and encapsulation. Modular class hierarchies enable scalable and maintainable architecture.</p>
+
+        <p class="proj-desc">
+          Simulation system for scheduling airport ground crew shifts
+          using inheritance, polymorphism, and encapsulation. Modular
+          class hierarchies enable scalable and maintainable architecture.
+        </p>
+
         <div class="proj-stack">
-          <span class="ptag">C++</span><span class="ptag">OOP</span><span class="ptag">Inheritance</span><span class="ptag">Polymorphism</span>
+          <span class="ptag">C++</span>
+          <span class="ptag">OOP</span>
+          <span class="ptag">Inheritance</span>
+          <span class="ptag">Polymorphism</span>
         </div>
+
       </div>
 
     </div>
   </section>
 
+  <!-- EDUCATION -->
+
   <section id="education">
+
     <div class="sec-title">Education</div>
+
     <div class="edu-card">
+
       <div class="edu-badge">BS</div>
+
       <div>
-        <div class="edu-deg">Bachelor of Science in Computer Science</div>
-        <div class="edu-inst">Punjab University College of Information Technology (PUCIT)</div>
+        <div class="edu-deg">
+          Bachelor of Science in Computer Science
+        </div>
+
+        <div class="edu-inst">
+          Punjab University College of Information Technology (PUCIT)
+        </div>
+
         <div class="edu-pills">
-          <span class="epill">Sep 2024 to Present</span>
-          <span class="epill">GPA: 3.42 / 4.0</span>
+          <span class="epill">Sep 2024 – Present</span>
+          <span class="epill">5th Semester</span>
+          <span class="epill">CGPA: 3.42 / 4.0</span>
           <span class="epill">Lahore, Pakistan</span>
         </div>
       </div>
+
     </div>
   </section>
 
+  <!-- CORE COMPETENCIES -->
+
   <section>
-    <div class="sec-title">Core competencies</div>
+
+    <div class="sec-title">Core Competencies</div>
+
     <div class="comp-grid">
-      <div class="comp"><span class="comp-dot"></span>Problem-solving</div>
-      <div class="comp"><span class="comp-dot"></span>Analytical thinking</div>
-      <div class="comp"><span class="comp-dot"></span>Attention to detail</div>
-      <div class="comp"><span class="comp-dot"></span>Self-directed learning</div>
-      <div class="comp"><span class="comp-dot"></span>Team collaboration</div>
-      <div class="comp"><span class="comp-dot"></span>Time management</div>
-      <div class="comp"><span class="comp-dot"></span>Adaptability</div>
-      <div class="comp"><span class="comp-dot"></span>Technical communication</div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Problem-solving
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Analytical thinking
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Attention to detail
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Self-directed learning
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Team collaboration
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Time management
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Adaptability
+      </div>
+
+      <div class="comp">
+        <span class="comp-dot"></span>
+        Technical communication
+      </div>
+
     </div>
   </section>
 
 </main>
 
-<footer>built by javeria javaid · 2026</footer>
+<footer>
+  built by javeria javed · 2026
+</footer>
 
 </body>
 </html>
